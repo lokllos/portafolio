@@ -1,0 +1,109 @@
+﻿[
+  {
+    "archivo": "Certificado_Fundamentos_Contablesv1_Adrian.pdf",
+    "titulo": "Fundamentos Contables v1",
+    "institucion": "Academia Digital Defontana",
+    "categoria": "Finanzas",
+    "fecha": "2026",
+    "horas": null,
+    "resumen": "Curso de Academia Digital Defontana sobre fundamentos contables."
+  },
+  {
+    "archivo": "Certificado_POS_Principiante_Adrian.pdf",
+    "titulo": "POS Principiante",
+    "institucion": "Academia Digital Defontana",
+    "categoria": "Gestión",
+    "fecha": "2026",
+    "horas": null,
+    "resumen": "Curso de Academia Digital Defontana sobre el módulo de punto de venta (POS), nivel principiante."
+  },
+  {
+    "archivo": "Certificado_Panel_Operacional_-_Génesis_ERP_Adrian.pdf",
+    "titulo": "Panel Operacional - Génesis ERP",
+    "institucion": "Academia Digital Defontana",
+    "categoria": "Gestión",
+    "fecha": "2026",
+    "horas": null,
+    "resumen": "Curso de Academia Digital Defontana sobre el panel operacional de Génesis ERP."
+  },
+  {
+    "archivo": "CertificadoDeFinalizacion_Fundamentos de la gestion de proyectos Calidad (1).pdf",
+    "titulo": "Fundamentos de la gestión de proyectos: Calidad",
+    "institucion": "LinkedIn Learning",
+    "categoria": "Gestión",
+    "fecha": "2023",
+    "horas": 1.4,
+    "resumen": "Curso de LinkedIn Learning sobre calidad en la gestión de proyectos, con 1,25 PDUs del PMI."
+  },
+  {
+    "archivo": "Certificado_Habilidades_Profesionales_Desarrollo_Software_Adrian.pdf",
+    "titulo": "Introducción a las habilidades profesionales en el desarrollo de software",
+    "institucion": "LinkedIn Learning",
+    "categoria": "Tecnología",
+    "fecha": "2024",
+    "horas": 1.9,
+    "resumen": "Curso de LinkedIn Learning de introducción a las habilidades profesionales del desarrollo de software."
+  },
+  {
+    "archivo": "Curso de UDEMY ( Canva ).pdf",
+    "titulo": "Curso de Canva completo de 0 a 100",
+    "institucion": "Udemy",
+    "categoria": "Marketing y diseño",
+    "fecha": "2024",
+    "horas": 5.5,
+    "resumen": "Curso de Udemy de diseño con Canva, desde el nivel inicial hasta el avanzado."
+  },
+  {
+    "archivo": "Diplomado - Certificado Diplomado de Marketing.pdf",
+    "titulo": "Diplomado en Marketing digital y Gestión Estratégica",
+    "institucion": "AIEP, Sence y Fundación Telefónica Movistar",
+    "categoria": "Marketing y diseño",
+    "fecha": "2023",
+    "horas": 90,
+    "resumen": "Diplomado de 90 horas dictado por AIEP (Universidad Andrés Bello), Sence y Fundación Telefónica Movistar."
+  },
+  {
+    "archivo": "Diplomado - Diploma módulo UPLA.pdf",
+    "titulo": "Design Thinking",
+    "institucion": "Universidad de Playa Ancha, Sence y Fundación Telefónica Movistar",
+    "categoria": "Marketing y diseño",
+    "fecha": "2023",
+    "horas": 25,
+    "resumen": "Curso en línea de Design Thinking de 25 horas.",
+    "publico": false,
+    "nota": "Contiene RUT. Reemplazar el PDF por una versión sin RUT y cambiar publico a true."
+  },
+  {
+    "archivo": "Marketing Digital ( Aiep y Fundacion Movistar ).pdf",
+    "titulo": "Marketing Digital",
+    "institucion": "AIEP y Fundación Telefónica Movistar",
+    "categoria": "Marketing y diseño",
+    "fecha": "2023",
+    "horas": 30,
+    "resumen": "Curso en línea de Marketing Digital de 30 horas.",
+    "publico": false,
+    "nota": "Contiene RUT. Reemplazar el PDF por una versión sin RUT y cambiar publico a true."
+  },
+  {
+    "archivo": "certificado Alumno de Ingenieria (Certificado de alumno regular).pdf",
+    "titulo": "Certificado de alumno regular",
+    "institucion": "IP Chile",
+    "categoria": "General",
+    "fecha": "2025",
+    "horas": null,
+    "resumen": "",
+    "publico": false,
+    "nota": "Contiene RUT y está desactualizado. Solo se envía a quien lo pida."
+  },
+  {
+    "archivo": "Certificado_Gestion_de_Proyectos_Calidad_Adrian.pdf",
+    "titulo": "Fundamentos de la gestión de proyectos: Calidad (copia)",
+    "institucion": "LinkedIn Learning",
+    "categoria": "Gestión",
+    "fecha": "2023",
+    "horas": 1.4,
+    "resumen": "",
+    "publico": false,
+    "nota": "Duplicado en imagen. Se usa la versión original con sello PMI."
+  }
+]

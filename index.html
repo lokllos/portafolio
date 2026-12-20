@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adrián Cazor | Gestión, finanzas y automatización con IA</title>
+  <meta name="description" content="Estudiante de 3.er año de Ingeniería en Administración de Empresas. Automatización con agentes de IA, programación y diseño junior. Portafolio y certificaciones.">
+  <meta name="theme-color" content="#16202a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adrián Cazor | Portafolio">
+  <meta property="og:description" content="Gestión, finanzas, automatización con agentes de IA y desarrollo junior asistido por IA.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Adrián Cazor",
+    "description": "Estudiante de Ingeniería en Administración de Empresas con foco en automatización con agentes de IA.",
+    "knowsAbout": ["Gestión", "Finanzas", "Automatización con IA", "ERP"]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="herramientas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Perfil Profesional y Académico</p>
+      <h1>Adrián Cazor</h1>
+      <p class="subtitle">
+        3.er año de Ingeniería en Administración de Empresas · Automatización con agentes y multiagentes multimodales (autodidacta) · Programación y diseño junior con IA.
+      </p>
+      <div class="stats-bar">
+        <div class="stat-box">
+          <span id="total-certificados">0</span>
+          <small>Certificados</small>
+        </div>
+        <div class="stat-box">
+          <span id="total-horas">0</span>
+          <small>Horas declaradas</small>
+        </div>
+        <div class="stat-box">
+          <span id="total-categorias">0</span>
+          <small>Áreas de formación</small>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-cta" href="#servicios">Ver servicios</a>
+        <a class="btn-cta btn-cta-sec" id="cta-contacto" href="mailto:adrianingenierias@outlook.cl?subject=Consulta%20profesional%20%E2%80%94%20Portafolio%20Adri%C3%A1n%20Cazor">Contactarme</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="contenido">
+    <!-- Cerrojo local para el panel de administración -->
+    <section class="card" id="bloqueo-admin" hidden aria-labelledby="titulo-bloqueo">
+      <div class="section-head">
+        <div>
+          <h2 id="titulo-bloqueo">Acceso al panel de administración</h2>
+          <p class="intro" style="margin: 4px 0 0;">Ingresa tu PIN de 6 dígitos para desbloquear certificados y servicios.</p>
+        </div>
+      </div>
+
+      <form id="form-pin-admin" class="form-actions" novalidate>
+        <label class="field" style="min-width: 190px;">
+          <span>PIN de acceso</span>
+          <input type="password" id="input-pin-admin" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="off" placeholder="••••••" required>
+        </label>
+        <button type="submit" class="btn-prim" style="align-self: flex-end;">Desbloquear</button>
+        <span class="estado-msg" id="estado-pin-msg" role="status" aria-live="polite"></span>
+      </form>
+    </section>
+
+    <!-- Panel de administración: visible tras validar PIN en #admin o #gestor -->
+    <section class="card" id="panel-admin" hidden aria-labelledby="titulo-gestor">
+      <div class="section-head">
+        <div>
+          <h2 id="titulo-gestor">Panel de administración</h2>
+          <p class="intro" style="margin: 4px 0 0;">Gestiona certificados y servicios. Exporta el JSON para respaldar en tu carpeta.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn-sec" id="btn-exportar-json">Exportar respaldo (.json)</button>
+          <label class="btn-ghost" for="input-importar-json" style="display:inline-flex;align-items:center;cursor:pointer;">Importar JSON</label>
+          <input type="file" id="input-importar-json" accept="application/json,.json" hidden>
+          <button type="button" class="btn-ghost" id="btn-restablecer">Restablecer desde disco</button>
+          <button type="button" class="btn-ghost" id="btn-bloquear-admin">Bloquear panel</button>
+        </div>
+      </div>
+
+      <div class="filtros" role="tablist" aria-label="Secciones de administración" style="margin-bottom: 16px;">
+        <button type="button" class="btn-filtro active" role="tab" aria-selected="true" data-tab="certificados" id="tab-admin-certs">Certificados</button>
+        <button type="button" class="btn-filtro" role="tab" aria-selected="false" data-tab="servicios" id="tab-admin-servs">Servicios</button>
+      </div>
+
+      <!-- Pestaña Certificados -->
+      <div id="admin-tab-certificados">
+        <form id="form-certificado" class="form-grid" novalidate>
+          <input type="hidden" id="cert-index" value="">
+
+          <label class="field field-span-2">
+            <span>Nombre del certificado (máx. 120 caracteres)</span>
+            <input type="text" id="cert-titulo" maxlength="120" placeholder="Ej: Defontana ERP POS Avanzado" required>
+          </label>
+
+          <label class="field">
+            <span>Categoría</span>
+            <select id="cert-categoria">
+              <option value="Gestión">Gestión</option>
+              <option value="Finanzas">Finanzas</option>
+              <option value="Tecnología">Tecnología</option>
+              <option value="Marketing y diseño">Marketing y diseño</option>
+              <option value="Idiomas">Idiomas</option>
+              <option value="General">General</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Institución (máx. 120 caracteres)</span>
+            <input type="text" id="cert-institucion" maxlength="120" placeholder="Ej: Microsoft Learn / Defontana">
+          </label>
+
+          <label class="field">
+            <span>Año o vigencia (máx. 24 caracteres)</span>
+            <input type="text" id="cert-fecha" maxlength="24" placeholder="Ej: 2026">
+          </label>
+
+          <label class="field">
+            <span>Horas declaradas (0 a 2000, vacío si no indica)</span>
+            <input type="number" id="cert-horas" min="0" max="2000" step="0.1" placeholder="Ej: 25">
+          </label>
+
+          <label class="field field-wide">
+            <span>Ruta del PDF (máx. 240 caracteres)</span>
+            <input type="text" id="cert-archivo" maxlength="240" placeholder="certificados/nombre.pdf">
+          </label>
+
+          <label class="field field-wide">
+            <span>Resumen breve (máx. 260 caracteres)</span>
+            <input type="text" id="cert-resumen" maxlength="260" placeholder="Alcance, herramientas o competencia acreditada">
+          </label>
+
+          <div class="form-actions field-wide">
+            <button type="submit" class="btn-prim" id="btn-guardar-cert">Agregar certificado</button>
+            <button type="button" class="btn-ghost" id="btn-cancelar-edicion" hidden>Cancelar edición</button>
+            <span class="estado-msg" id="estado-msg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Pestaña Servicios -->
+      <div id="admin-tab-servicios" hidden>
+        <form id="form-servicio" class="form-grid" novalidate>
+          <input type="hidden" id="serv-index" value="">
+
+          <label class="field field-span-2">
+            <span>Nombre del servicio (máx. 80 caracteres)</span>
+            <input type="text" id="serv-nombre" maxlength="80" placeholder="Ej: Automatización de reportes con Python" required>
+          </label>
+
+          <label class="field field-span-2">
+            <span>Palabras clave para vincular certificados (regex o texto, máx. 80)</span>
+            <input type="text" id="serv-clave" maxlength="80" placeholder="Ej: python|ia|agente|automat">
+          </label>
+
+          <label class="field field-wide">
+            <span>Descripción breve (máx. 240 caracteres)</span>
+            <input type="text" id="serv-detalle" maxlength="240" placeholder="Qué resuelve para pymes o clientes" required>
+          </label>
+
+          <div class="form-actions field-wide">
+            <button type="submit" class="btn-prim" id="btn-guardar-serv">Agregar servicio</button>
+            <button type="button" class="btn-ghost" id="btn-cancelar-serv" hidden>Cancelar edición</button>
+            <span class="estado-msg" id="estado-serv-msg" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div class="admin-list" id="admin-lista-servicios" style="margin-top: 18px;"></div>
+      </div>
+    </section>
+
+    <section class="card" id="servicios" aria-labelledby="titulo-servicios">
+      <h2 id="titulo-servicios">Servicios para pymes</h2>
+      <p class="intro">Apoyo práctico en gestión y finanzas. Cada servicio indica qué certificados lo respaldan.</p>
+      <div class="servicios-grid" id="lista-servicios"></div>
+    </section>
+
+    <section class="card" id="herramientas" aria-labelledby="titulo-herramientas">
+      <h2 id="titulo-herramientas">Herramientas financieras</h2>
+      <p class="intro">Pruébalas con tus propios números. Son cálculos referenciales y tus datos no salen de tu navegador.</p>
+      <div class="herramientas-grid" id="herramientas-grid"></div>
+    </section>
+
+    <section class="card" id="certificados" aria-labelledby="titulo-certificados">
+      <h2 id="titulo-certificados">Certificados y acreditaciones</h2>
+      <div class="filtros" id="filtros-container" role="group" aria-label="Filtrar por área"></div>
+      <div class="certificados-grid" id="lista-certificados" aria-live="polite">
+        <p>Cargando certificados…</p>
+      </div>
+      <noscript><p>Este portafolio necesita JavaScript para mostrar los certificados.</p></noscript>
+    </section>
+
+    <section class="card" aria-labelledby="titulo-analisis">
+      <details id="detalle-analisis" open>
+        <summary><h2 id="titulo-analisis">Análisis de formación</h2></summary>
+        <div class="charts-grid">
+          <div class="chart-container">
+            <canvas id="graficoCategorias"></canvas>
+          </div>
+          <div class="chart-container">
+            <canvas id="graficoHoras"></canvas>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Portafolio Personal · Adrián Cazor · Administración, Agentes Multimodales y Desarrollo Junior con IA</p>
+  </footer>
+</body>
+</html>
